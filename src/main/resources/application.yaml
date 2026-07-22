@@ -1,0 +1,38 @@
+server:
+  port: 8090
+
+app:
+  key: "APP_KEY"
+  aimodel: gemma-4-E4B-it-Q4_K_S
+  url: http://127.0.0.1:8080
+
+spring:
+  docker:
+    compose:
+      enabled: true
+      file: docker-compose.yml
+  ai:
+    model:
+      embedding: transformers
+    embedding:
+      transformer:
+        onnx:
+          model-uri: classpath:models/model.onnx
+        tokenizer:
+          uri: classpath:models/tokenizer.json
+    vectorstore:
+      qdrant:
+        collection-name: examen_rag
+        initialize-schema: true
+    openai:
+      api-key: ${app.key}
+      base-url: ${app.url}
+      chat:
+        model: ${app.aimodel}
+    mcp:
+      server:
+        name: examen01-mcp-server
+        version: 1.0.0
+        protocol: streamable
+        streamable-http:
+          mcp-endpoint: /mcp
